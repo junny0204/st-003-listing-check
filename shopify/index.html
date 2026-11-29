@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sintron ST-003 — description preview</title>
+</head>
+<body>
+<style>
+  :root {
+    --bg: #f4f3f0;
+    --ink: #1f1f1f;
+    --body: #3d3d3d;
+    --fine: #8a8a8a;
+    --gold: #c9962e;
+    --chip: #d8d6d0;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    background: var(--bg);
+    color: var(--body);
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+  main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 14px;
+  }
+
+  /* Masthead */
+  .masthead {
+    text-align: center;
+    padding: 36px 14px 26px;
+  }
+  .masthead .brand {
+    margin: 0;
+    font-size: 11pt;
+    letter-spacing: 6px;
+    color: var(--ink);
+    font-weight: bold;
+  }
+  .masthead h1 {
+    margin: 10px 0 6px;
+    font-size: 26pt;
+    color: var(--ink);
+    letter-spacing: 1px;
+  }
+  .masthead .sub {
+    margin: 0;
+    font-size: 11pt;
+    color: var(--fine);
+  }
+  .masthead .rule {
+    width: 64px;
+    height: 3px;
+    background: var(--gold);
+    margin: 18px auto 0;
+  }
+
+  .masthead .heroImg {
+    max-width: 1200px;
+    margin: 24px auto 0;
+  }
+
+  .masthead .intro {
+    max-width: 880px;
+    margin: 0 auto;
+    text-align: left;
+  }
+  .masthead .intro p {
+    margin: 0 0 14px;
+    font-size: 12pt;
+    line-height: 1.75;
+    color: var(--body);
+  }
+
+  /* Feature cards */
+  .bullets {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin: 0 0 34px;
+  }
+  .bullets .card {
+    background: #fff;
+    border: 1.5px solid var(--chip);
+    border-top: 3px solid var(--gold);
+    padding: 18px 20px;
+  }
+  .bullets h3 {
+    margin: 0 0 8px;
+    font-size: 11pt;
+    color: var(--ink);
+    letter-spacing: 1px;
+  }
+  .bullets p {
+    margin: 0;
+    font-size: 10.5pt;
+    line-height: 1.65;
+  }
+
+  /* Modules */
+  .module {
+    margin: 0 0 34px;
+  }
+  .modH {
+    font-size: 9.5pt;
+    font-weight: bold;
+    color: var(--gold);
+    letter-spacing: 3px;
+    margin: 0 0 10px;
+  }
+
+  /* Carousel heading */
+  .carH {
+    margin: 0 0 14px;
+  }
+  .carH h2 {
+    font-size: 16pt;
+    color: var(--ink);
+    letter-spacing: 2px;
+    margin: 0 0 6px;
+  }
+  .carH .rule {
+    width: 64px;
+    height: 3px;
+    background: var(--gold);
+    margin: 0 0 10px;
+  }
+  .carH p {
+    font-size: 11pt;
+    line-height: 1.6;
+    color: var(--body);
+    margin: 0;
+    max-width: 880px;
+  }
+
+  .carH p.guideLink {
+    margin-top: 10px;
+    font-weight: bold;
+  }
+  .carH p.guideLink a {
+    color: var(--gold);
+  }
+
+  /* Carousel - one full slide at a time (moved with transform, no scrolling APIs: same on Safari, Chrome, Edge, phones) */
+  .frame {
+    position: relative;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: var(--gold) var(--chip);
+  }
+  .track {
+    display: flex;
+    width: 100%;
+  }
+  .slide {
+    flex: 0 0 100%;
+    width: 100%;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+  .slide img {
+    width: 100%;
+    pointer-events: none;
+    -webkit-user-drag: none;
+  }
+  .arr {
+    display: none;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1.5px solid var(--gold);
+    background: rgba(255, 255, 255, 0.85);
+    color: var(--gold);
+    font-size: 13pt;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0;
+    font-family: inherit;
+    z-index: 2;
+  }
+  .js .arr {
+    display: block;
+  }
+  .arr.prev {
+    left: 6px;
+  }
+  .arr.next {
+    right: 6px;
+  }
+  .arr:hover {
+    background: var(--gold);
+    color: #fff;
+  }
+  .pg {
+    display: none;
+    text-align: right;
+    font-size: 9.5pt;
+    color: var(--gold);
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin: 6px 2px 0;
+  }
+  .js .pg {
+    display: block;
+  }
+
+  /* Text module */
+  .ptext {
+    max-width: 880px;
+    margin: 0 auto 40px;
+    border-left: 3px solid var(--gold);
+    padding-left: 28px;
+  }
+  .ptext .lbl {
+    display: block;
+    font-size: 9.5pt;
+    font-weight: bold;
+    color: var(--gold);
+    letter-spacing: 3px;
+    margin: 28px 0 8px;
+  }
+  .ptext .lbl:first-child {
+    margin-top: 0;
+  }
+  .ptext p {
+    font-size: 12pt;
+    line-height: 1.75;
+    margin: 0 0 14px;
+  }
+  .ptext p.lead {
+    font-size: 13.5pt;
+    line-height: 1.7;
+    color: var(--ink);
+  }
+
+  /* Videos */
+  .vids {
+    margin: 0 0 40px;
+  }
+  .vgrid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .vid {
+    position: static !important;
+    padding: 0 !important;
+    height: auto !important;
+    background: transparent !important;
+  }
+  .vid iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16/9;
+    border: 0;
+  }
+  .vcap {
+    margin: 8px 0 0;
+    font-size: 10.5pt;
+    line-height: 1.5;
+    color: var(--body);
+  }
+
+  /* Q&A */
+  .qa {
+    max-width: 880px;
+    margin: 0 auto 48px;
+  }
+  .qa h2 {
+    font-size: 16pt;
+    color: var(--ink);
+    letter-spacing: 2px;
+    margin: 0 0 6px;
+  }
+  .qa .rule {
+    width: 64px;
+    height: 3px;
+    background: var(--gold);
+    margin: 0 0 24px;
+  }
+  .qa .item {
+    border-left: 3px solid var(--gold);
+    padding: 2px 0 2px 16px;
+    margin: 0 0 22px;
+  }
+  .qa .q {
+    font-size: 12.5pt;
+    font-weight: bold;
+    color: var(--ink);
+    margin: 0 0 6px;
+  }
+  .qa .a {
+    font-size: 11.5pt;
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  /* Comparison table */
+  .cmpWrap {
+    max-width: 1200px;
+    margin: 0 auto 34px;
+  }
+  .cmpWrap:last-of-type {
+    margin-bottom: 10px;
+  }
+  .cmpWrap h2 {
+    font-size: 16pt;
+    color: var(--ink);
+    letter-spacing: 2px;
+    margin: 0 0 6px;
+  }
+  .cmpWrap .rule {
+    width: 64px;
+    height: 3px;
+    background: var(--gold);
+    margin: 0 0 18px;
+  }
+  .cmpWrap .cmpNote {
+    font-size: 11pt;
+    line-height: 1.6;
+    color: var(--body);
+    margin: 0 0 14px;
+    max-width: 880px;
+  }
+  .tblWrap {
+    overflow-x: auto;
+    border: 1.5px solid var(--chip);
+    border-radius: 8px;
+    background: #fff;
+  }
+  table.cmp {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 760px;
+    font-size: 10.5pt;
+    margin: 0 !important;
+  }
+  table.cmp th,
+  table.cmp td {
+    border-bottom: 1px solid var(--chip);
+    padding: 10px 12px;
+    text-align: center;
+    vertical-align: middle;
+  }
+  table.cmp th {
+    background: #fff;
+    color: var(--ink);
+    font-size: 11pt;
+    letter-spacing: 1px;
+  }
+  table.cmp td:first-child,
+  table.cmp th:first-child {
+    text-align: left;
+    color: var(--ink);
+    font-weight: bold;
+    white-space: nowrap;
+  }
+  table.cmp .hit {
+    background: #fbf4e4;
+    color: var(--ink);
+    font-weight: bold;
+  }
+  table.cmp th.hit {
+    border-top: 3px solid var(--gold);
+  }
+  table.cmp .yes {
+    color: #2e8b3a;
+  }
+  table.cmp .no {
+    color: #c8372d;
+  }
+  table.cmp tr:last-child td {
+    border-bottom: 0;
+  }
+  table.gw {
+    min-width: 900px;
+  }
+  table.gw th,
+  table.gw td {
+    text-align: left;
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  table.gw td:first-child {
+    font-size: 12pt;
+    white-space: nowrap;
+    min-width: 150px;
+  }
+  table.gw th:first-child {
+    text-align: left;
+    white-space: normal;
+    min-width: 150px;
+  }
+  table.gw a {
+    color: var(--gold);
+  }
+
+  /* Footer */
+  .foot {
+    text-align: center;
+    padding: 4px 14px 8px;
+    margin: 0;
+    color: var(--fine);
+    font-size: 9.5pt;
+    letter-spacing: 2px;
+  }
+
+  @media (max-width: 980px) {
+    .bullets {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 640px) {
+    .vgrid {
+      grid-template-columns: 1fr;
+    }
+    .masthead {
+      padding: 26px 14px 20px;
+    }
+    .masthead h1 {
+      font-size: 20pt;
+    }
+    .bullets {
+      grid-template-columns: 1fr;
+    }
+    .arr {
+      display: none !important;
+    }
+    .ptext {
+      padding-left: 18px;
+    }
+    .ptext p {
+      font-size: 11pt;
+    }
+    .ptext p.lead {
+      font-size: 12pt;
+    }
+    .qa .q {
+      font-size: 11.5pt;
+    }
+    .qa .a {
+      font-size: 10.5pt;
+    }
+  }
+
+  /* Carousel (pure CSS, radio-driven) */
+  .frame {
+    overflow: hidden !important;
+    scroll-snap-type: none !important;
+  }
+  .track {
+    transition: transform 0.35s ease;
+  }
+  .slide {
+    position: relative;
+    scroll-snap-align: none !important;
+  }
+  .slide img {
+    pointer-events: auto;
+  }
+  .car input.rb {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+  }
+  .nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1.5px solid var(--gold);
+    background: rgba(255, 255, 255, 0.85);
+    color: var(--gold);
+    font-size: 13pt;
+    line-height: 27px;
+    text-align: center;
+    cursor: pointer;
+    z-index: 2;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .nav.prev {
+    left: 6px;
+  }
+  .nav.next {
+    right: 6px;
+  }
+  .nav:hover {
+    background: var(--gold);
+    color: #fff;
+  }
+  .pg {
+    display: block !important;
+  }
+  .pg .n {
+    display: none;
+  }
+  #c1-1:checked ~ .frame .track {
+    transform: translateX(0%);
+  }
+  #c1-1:checked ~ .pg .n1 {
+    display: inline;
+  }
+  #c1-2:checked ~ .frame .track {
+    transform: translateX(-100%);
+  }
+  #c1-2:checked ~ .pg .n2 {
+    display: inline;
+  }
+  #c1-3:checked ~ .frame .track {
+    transform: translateX(-200%);
+  }
+  #c1-3:checked ~ .pg .n3 {
+    display: inline;
+  }
+  #c1-4:checked ~ .frame .track {
+    transform: translateX(-300%);
+  }
+  #c1-4:checked ~ .pg .n4 {
+    display: inline;
+  }
+  #c2-1:checked ~ .frame .track {
+    transform: translateX(0%);
+  }
+  #c2-1:checked ~ .pg .n1 {
+    display: inline;
+  }
+  #c2-2:checked ~ .frame .track {
+    transform: translateX(-100%);
+  }
+  #c2-2:checked ~ .pg .n2 {
+    display: inline;
+  }
+  #c2-3:checked ~ .frame .track {
+    transform: translateX(-200%);
+  }
+  #c2-3:checked ~ .pg .n3 {
+    display: inline;
+  }
+  #c2-4:checked ~ .frame .track {
+    transform: translateX(-300%);
+  }
+  #c2-4:checked ~ .pg .n4 {
+    display: inline;
+  }
+  #c2-5:checked ~ .frame .track {
+    transform: translateX(-400%);
+  }
+  #c2-5:checked ~ .pg .n5 {
+    display: inline;
+  }
+  #c2-6:checked ~ .frame .track {
+    transform: translateX(-500%);
+  }
+  #c2-6:checked ~ .pg .n6 {
+    display: inline;
+  }
+  #c2-7:checked ~ .frame .track {
+    transform: translateX(-600%);
+  }
+  #c2-7:checked ~ .pg .n7 {
+    display: inline;
+  }
+  #c3-1:checked ~ .frame .track {
+    transform: translateX(0%);
+  }
+  #c3-1:checked ~ .pg .n1 {
+    display: inline;
+  }
+  #c3-2:checked ~ .frame .track {
+    transform: translateX(-100%);
+  }
+  #c3-2:checked ~ .pg .n2 {
+    display: inline;
+  }
+  #c4-1:checked ~ .frame .track {
+    transform: translateX(0%);
+  }
+  #c4-1:checked ~ .pg .n1 {
+    display: inline;
+  }
+  #c4-2:checked ~ .frame .track {
+    transform: translateX(-100%);
+  }
+  #c4-2:checked ~ .pg .n2 {
+    display: inline;
+  }
+
+  /* ---- ST-003 additions (everything above is the ST-005 page's stylesheet, unchanged) ---- */
+  /* each picture comes in two shapes: wide, and 4:3 for narrow spaces */
+  .imgM {
+    display: none !important;
+  }
+  .module.full img {
+    width: 100%;
+  }
+  /* five model columns the same width */
+  table.cmp th:not(:first-child) {
+    width: 16%;
+  }
+  main .carH .guideLink a,
+  main .bullets a,
+  main .ptext a,
+  main .qa a,
+  main table.cmp a {
+    text-decoration: underline !important;
+    text-decoration-thickness: 2px !important;
+    text-underline-offset: 3px;
+    border-bottom: 0 !important;
+    padding-bottom: 0 !important;
+  }
+  main .bullets a,
+  main .ptext a,
+  main .qa a,
+  main table.cmp a {
+    color: inherit !important;
+    text-decoration-color: var(--gold) !important;
+  }
+  /* phones */
+  @media (max-width: 640px) {
+    /* narrow space: the 4:3 pictures instead of the wide ones */
+    .imgD {
+      display: none !important;
+    }
+    .imgM {
+      display: block !important;
+    }
+    /* arrows and page number sit in a strip under the picture, so they never cover it */
+    .car .slide {
+      padding-bottom: 46px;
+    }
+    .car .nav {
+      top: auto;
+      bottom: 8px;
+      transform: none;
+    }
+    .car .pg {
+      margin: -31px 0 0;
+      height: 31px;
+      line-height: 16px;
+      text-align: center;
+      pointer-events: none;
+    }
+    /* the row names stay in view while the table is swiped sideways */
+    table.cmp {
+      border-collapse: separate;
+      border-spacing: 0;
+    }
+    table.cmp th,
+    table.cmp td {
+      border-top: 0 !important;
+      border-left: 0 !important;
+      border-right: 0 !important;
+    }
+    table.cmp th.hit {
+      border-top: 3px solid var(--gold) !important;
+    }
+    table.cmp td:first-child,
+    table.cmp th:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 1;
+      background: #fff;
+      white-space: normal;
+      width: 128px;
+      min-width: 128px;
+      box-shadow: inset -1px 0 0 var(--chip);
+    }
+  }
+  /* any screen where the description itself is narrow (for example a half-width column on a computer) */
+  main.st3 {
+    container-type: inline-size;
+  }
+  @container (max-width: 900px) {
+    .bullets {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @container (max-width: 760px) {
+    /* narrow space: the 4:3 pictures instead of the wide ones */
+    .imgD {
+      display: none !important;
+    }
+    .imgM {
+      display: block !important;
+    }
+    /* arrows and page number sit in a strip under the picture, so they never cover it */
+    .car .slide {
+      padding-bottom: 46px;
+    }
+    .car .nav {
+      top: auto;
+      bottom: 8px;
+      transform: none;
+    }
+    .car .pg {
+      margin: -31px 0 0;
+      height: 31px;
+      line-height: 16px;
+      text-align: center;
+      pointer-events: none;
+    }
+    /* the row names stay in view while the table is swiped sideways */
+    table.cmp {
+      border-collapse: separate;
+      border-spacing: 0;
+    }
+    table.cmp th,
+    table.cmp td {
+      border-top: 0 !important;
+      border-left: 0 !important;
+      border-right: 0 !important;
+    }
+    table.cmp th.hit {
+      border-top: 3px solid var(--gold) !important;
+    }
+    table.cmp td:first-child,
+    table.cmp th:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 1;
+      background: #fff;
+      white-space: normal;
+      width: 128px;
+      min-width: 128px;
+      box-shadow: inset -1px 0 0 var(--chip);
+    }
+  }
+  @container (max-width: 600px) {
+    .bullets {
+      grid-template-columns: 1fr;
+    }
+    .ptext {
+      padding-left: 18px;
+    }
+    .vgrid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+<header class="masthead">
+  <p class="brand">SINTRON</p>
+  <h1>ST-003</h1>
+  <p class="sub">Coin Operated Timer Box &#183; 220V&#8211;240V &#183; 30A</p>
+  <div class="rule"></div>
+</header>
+<main class="st3">
+  <!-- Brand & patents : 4 slides -->
+  <section class="module car" aria-label="ST-003 brand carousel">
+    <div class="carH">
+      <h2>BRAND &amp; PATENTS</h2>
+      <div class="rule"></div>
+      <p>The SINTRON brand is registered in the United States, Canada, the UK, the EU, and Mexico. The ST-004/ST-005 design has been filed for a patent, and the selection guide specifies which Sintron box best suits your needs.</p>
+      <p class="guideLink"><a href="https://sintron-hk.com/pages/sintron-payment-box-purchase-guide" rel="noopener" target="_blank">Click to see Sintron Payment Box Product Selection Guide</a></p>
+    </div>
+    <input class="rb" type="radio" name="car1" id="c1-1" checked><input class="rb" type="radio" name="car1" id="c1-2"><input class="rb" type="radio" name="car1" id="c1-3"><input class="rb" type="radio" name="car1" id="c1-4">
+    <div class="frame">
+      <div class="track">
+        <div class="slide">
+          <label class="nav prev" for="c1-4" aria-label="Previous slide">&#8249;</label><label class="nav next" for="c1-2" aria-label="Next slide">&#8250;</label>
+          <img class="imgD" src="aplus_1-1_brand_patent_protection.jpg" alt="SINTRON brand and patent protection &#8212; registered in the United States, Canada, the UK and EU, and Mexico" width="2000" height="848" loading="lazy"><img class="imgM" src="aplus_1-1_brand_patent_protection_mobile.jpg" alt="SINTRON brand and patent protection &#8212; registered in the United States, Canada, the UK and EU, and Mexico" width="1200" height="900" loading="lazy">
+        </div>
+        <div class="slide">
+          <label class="nav prev" for="c1-1" aria-label="Previous slide">&#8249;</label><label class="nav next" for="c1-3" aria-label="Next slide">&#8250;</label>
+          <img class="imgD" src="aplus_1-2_patent_application.jpg" alt="Sintron ST-004 and ST-005 industrial design patent applications filed in the United States and Canada" width="2000" height="848" loading="lazy"><img class="imgM" src="aplus_1-2_patent_application_mobile.jpg" alt="Sintron ST-004 and ST-005 industrial design patent applications filed in the United States and Canada" width="1200" height="900" loading="lazy">
+        </div>
+        <div class="slide">
+          <label class="nav prev" for="c1-2" aria-label="Previous slide">&#8249;</label><label class="nav next" for="c1-4" aria-label="Next slide">&#8250;</label>
+          <img class="imgD" src="aplus_1-3_selection_guide.jpg" alt="Sintron box selection guide &#8212; ST-002, ST-004, ST-003 and ST-005 by voltage and payment" width="2000" height="820" loading="lazy"><img class="imgM" src="aplus_1-3_selection_guide_mobile.jpg" alt="Sintron box selection guide &#8212; ST-002, ST-004, ST-003 and ST-005 by voltage and payment" width="1200" height="900" loading="lazy">
+        </div>
+        <div class="slide">
+          <label class="nav prev" for="c1-3" aria-label="Previous slide">&#8249;</label><label class="nav next" for="c1-1" aria-label="Next slide">&#8250;</label>
+          <img class="imgD" src="aplus_1-4_in_the_field.jpg" alt="Sintron coin boxes installed in shared laundry rooms" width="1464" height="600" loading="lazy"><img class="imgM" src="aplus_1-4_in_the_field_mobile.jpg" alt="Sintron coin boxes installed in shared laundry rooms" width="1200" height="900" loading="lazy">
+        </div>
+      </div>
+    </div>
+    <p class="pg"><span class="n n1">01</span><span class="n n2">02</span><span class="n n3">03</span><span class="n n4">04</span> / 04</p>
+  </section>
+  <!-- Six feature cards -->
+  <section class="bullets">
+    <div class="card">
+      <h3>SUPERIOR PERFORMANCE</h3>
+      <p>The Sintron ST-003 introduces a new design tailored for US/Canada 220V&#8211;240V electric dryers, supporting up to 30A. Enhanced with dual solid-state relays and DIN fuses you can swap in seconds.</p>
+    </div>
+    <div class="card">
+      <h3>COIN PAYMENTS</h3>
+      <p>The ST-003 Timer Control Power Box takes up to 8 coin types through the <a href="https://sintron-hk.com/products/sintron-st-001-coin-acceptor" rel="noopener" target="_blank">Sintron ST-001 coin acceptor</a>, tokens included, and you set what each one is worth. Each unit is pre-set for either US or Canadian coins prior to shipping, depending on the destination. For coins plus mobile pay, choose the <a href="https://sintron-hk.com/products/sintron-st005-coin-mobile-payment-box" rel="noopener" target="_blank">Sintron ST-005</a>.</p>
+    </div>
+    <div class="card">
+      <h3>CUSTOMIZABLE RUN TIME</h3>
+      <p>You have the flexibility to set how many coins it takes and how long the dryer runs, up to 99:59 in minutes:seconds or hours:minutes. The LED display shows the time left, a beep and a flashing display warn that time is almost up, and the power cuts off at 00:00.</p>
+    </div>
+    <div class="card">
+      <h3>BUILT-IN COUNTER</h3>
+      <p>The ST-003 keeps count of what it has taken in. Press COUNTER on the timer board to see the total since your last reset &#8212; handy for a daily or weekly check against the coin tray &#8212; and press again for the all-time total, which can't be reset.</p>
+    </div>
+    <div class="card">
+      <h3>BUILT FOR LAUNDRY</h3>
+      <p>Engineered specifically for US and Canadian electric dryers, the ST-003 Timer Control Power Box provides reliable runtime and payment management for self-service laundry facilities. It plugs in between the wall outlet and the dryer, with no rewiring. For 110V&#8211;120V outlets and gas dryers, choose the <a href="https://sintron-hk.com/products/sintron-coin-operated-timer-control-power-supply-box-to-control-110v-220v-electronic-device" rel="noopener" target="_blank">Sintron ST-002</a>.</p>
+    </div>
+    <div class="card">
+      <h3>QUALIFIED PRODUCT</h3>
+      <p>We have applied for a patent for this product. All cables used meet safety regulations to protect your safety!</p>
+    </div>
+  </section>
+  <!-- Text module -->
+  <section class="ptext">
+    <span class="lbl">BEFORE YOU BUY</span>
+    <p class="lead">NOTICE: Before you purchase &#8212; The ST-003 takes coins only. For coins plus mobile payment on a 30A dryer circuit, choose the <a href="https://sintron-hk.com/products/sintron-st005-coin-mobile-payment-box" rel="noopener" target="_blank">ST-005</a>.</p>
+    <span class="lbl">WHICH PLUG</span>
+    <p>Check the plug on your dryer's cord and count the prongs before you order. The ST-003 comes as a 3-prong NEMA 10-30P and as a 4-prong NEMA 14-30P, in Standard or Reverse.</p>
+    <span class="lbl">VOLTAGE &amp; CURRENT</span>
+    <p>The ST-003 is built for 220V&#8211;240V circuits rated up to 30A. For household 110V&#8211;120V outlets up to 16A, please use the <a href="https://sintron-hk.com/products/sintron-coin-operated-timer-control-power-supply-box-to-control-110v-220v-electronic-device" rel="noopener" target="_blank">ST-002</a> or <a href="https://sintron-hk.com/products/sintron-st-004-coin-operated-timer-box-to-control-110v-240v-16a-current-rating-electronic-device-washing-machine-gas-dryer-massage-chair-rv-park-etc" rel="noopener" target="_blank">ST-004</a> instead. Gas dryers run from a standard 110V outlet, so they take the ST-002 or ST-004, not the ST-003 or ST-005.</p>
+    <span class="lbl">WHAT IT IS</span>
+    <p>The Sintron ST-003 is a timer box that controls how long a machine is allowed to run. You set the coin amount and the run time, up to 99:59, and the user pays before the machine will start. It takes up to 8 coin types through the Sintron ST-001 acceptor, and it keeps two totals of what it has taken in: one you can reset for a daily or weekly check, and an all-time total. Each unit is pre-set for either US or Canadian coins prior to shipping, depending on the destination. The ST-003 suits electric dryers in apartment laundry rooms, motels, campus housing, rental units, condos and RV parks.</p>
+    <span class="lbl">GENUINE SINTRON</span>
+    <p>Please make sure you are getting the GENUINE Sintron ST-003. There are untested copies flooding the market that fail basic safety standards. Don't risk electrical fires, ruined equipment, or your family's safety just to save a few bucks.</p>
+  </section>
+  <!-- Videos -->
+  <section class="module vids">
+    <div class="carH">
+      <h2>VIDEOS</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="vgrid">
+      <div class="vcell">
+        <div class="vid"><iframe src="https://www.youtube.com/embed/fWgG6oCap6k" title="Full setup instruction for Sintron ST-002 ST-003 coin operated box with ST-001 coin acceptor V2" loading="lazy" allowfullscreen></iframe></div>
+        <p class="vcap">Full setup instruction for Sintron ST-002 ST-003 coin operated box with ST-001 coin acceptor V2</p>
+      </div>
+      <div class="vcell">
+        <div class="vid"><iframe src="https://www.youtube.com/embed/N3Cy_vNUwgE" title="Video demo - set up Canadian coins" loading="lazy" allowfullscreen></iframe></div>
+        <p class="vcap">Video demo - set up Canadian coins</p>
+      </div>
+    </div>
+  </section>
+  <!-- The ST-003 up close : 6 slides -->
+  <section class="module car" aria-label="ST-003 feature carousel">
+    <div class="carH">
+      <h2>THE ST-003 UP CLOSE</h2>
+      <div class="rule"></div>
+      <p>Plug versions, up to 8 coin types, how a paid run works, the ST-005 for mobile pay, and the build inside.</p>
+    </div>
+    <input class="rb" type="radio" name="car2" id="c2-1" checked><input class="rb" type="radio" name="car2" id="c2-2"><input class="rb" type="radio" name="car2" id="c2-3"><input class="rb" type="radio" name="car2" id="c2-4"><input class="rb" type="radio" name="car2" id="c2-5"><input class="rb" type="radio" name="car2" id="c2-6">
+    <div class="frame">
+      <div class="track">
+        <div class="slide">
+          <label class="nav prev" for="c2-6" aria-label="Previous slide">&#8249;</label><label class="nav next" for="c2-2" aria-label="Next slide">&#8250;</label>
+          <img class="imgD" src="aplus_3-1_st003_header.jpg" alt="Sintron ST-003 coin-operated timer controller &#8212; 220V&#8211;240V, 30A max load, solid-state relay, up to 8 coin types, no rewiring" width="2000" height="820" loading="lazy"><img class="imgM" src="aplus_3-1_st003_header_mobile.jpg" alt="Sintron ST-003 coin-operated timer controller &#8212; 220V&#8211;240V, 30A max load, solid-state relay, up to 8 coin types, no rewiring" width="1200" height="900" loading="lazy">
+        </div>
+        <div class="slide">
+          <label class="nav prev" for="c2-1" aria-label="Previous slide">&#8249;</label><label class="nav next" for="c2-3" aria-label="Next slide">&#8250;</label>
+          <img class="imgD" src="aplus_3-2_match_your_dryer_outlet.jpg" alt="Match your dryer outlet &#8212; 3-prong NEMA 10-30P, 4-prong Standard NEMA 14-30P and 4-prong Reverse NEMA 14-30P" width="2000" height="820" loading="lazy"><img class="imgM" src="aplus_3-2_match_your_dryer_outlet_mobile.jpg" alt="Match your dryer outlet &#8212; 3-prong NEMA 10-30P, 4-prong Standard NEMA 14-30P and 4-prong Reverse NEMA 14-30P" width="1200" height="900" loading="lazy">
+        </div>
+        <div class="slide">
+          <label class="nav prev" for="c2-2" aria-label="Previous slide">&#8249;</label><label class="nav next" for="c2-4" aria-label="Next slide">&#8250;</label>
+          <img class="imgD" src="aplus_3-3_up_to_8_coin_types.jpg" alt="Takes up to 8 coin types &#8212; pre-set for US quarters or Canadian 25-cent, 1-dollar and 2-dollar coins" width="2000" height="820" loading="lazy"><img class="imgM" src="aplus_3-3_up_to_8_coin_types_mobile.jpg" alt="Takes up to 8 coin types &#8212; pre-set for US quarters or Canadian 25-cent, 1-dollar and 2-dollar coins" width="1200" height="900" loading="lazy">
+        </div>
+        <div class="slide">
+          <label class="nav prev" for="c2-3" aria-label="Previous slide">&#8249;</label><label class="nav next" for="c2-5" aria-label="Next slide">&#8250;</label>
+          <img class="imgD" src="aplus_3-4_pay_run_done.jpg" alt="Pay, run, done &#8212; the customer puts in coins, the dryer runs for the time you set, and the power cuts off when time is up" width="2000" height="820" loading="lazy"><img class="imgM" src="aplus_3-4_pay_run_done_mobile.jpg" alt="Pay, run, done &#8212; the customer puts in coins, the dryer runs for the time you set, and the power cuts off when time is up" width="1200" height="900" loading="lazy">
+        </div>
+        <div class="slide">
+          <label class="nav prev" for="c2-4" aria-label="Previous slide">&#8249;</label><label class="nav next" for="c2-6" aria-label="Next slide">&#8250;</label>
+          <img class="imgD" src="aplus_3-5_want_mobile_pay_too.jpg" alt="Want mobile pay too? The Sintron ST-005 takes coins and adds scan-to-pay mobile payment" width="2000" height="820" loading="lazy"><img class="imgM" src="aplus_3-5_want_mobile_pay_too_mobile.jpg" alt="Want mobile pay too? The Sintron ST-005 takes coins and adds scan-to-pay mobile payment" width="1200" height="900" loading="lazy">
+        </div>
+        <div class="slide">
+          <label class="nav prev" for="c2-5" aria-label="Previous slide">&#8249;</label><label class="nav next" for="c2-1" aria-label="Next slide">&#8250;</label>
+          <img class="imgD" src="aplus_3-6_built_solid.jpg" alt="Built solid, inside and out &#8212; dual solid-state relays, DIN fuses, coin acceptor and a coin tray that holds about 1,000 quarters" width="2000" height="820" loading="lazy"><img class="imgM" src="aplus_3-6_built_solid_mobile.jpg" alt="Built solid, inside and out &#8212; dual solid-state relays, DIN fuses, coin acceptor and a coin tray that holds about 1,000 quarters" width="1200" height="900" loading="lazy">
+        </div>
+      </div>
+    </div>
+    <p class="pg"><span class="n n1">01</span><span class="n n2">02</span><span class="n n3">03</span><span class="n n4">04</span><span class="n n5">05</span><span class="n n6">06</span> / 06</p>
+  </section>
+  <!-- Setup & counter : 2 slides -->
+  <section class="module car" aria-label="ST-003 setup and counter carousel">
+    <div class="carH">
+      <h2>SETUP &amp; COUNTER</h2>
+      <div class="rule"></div>
+      <p>Up and running in four steps with no rewiring, and a built-in counter you can check against the coin tray.</p>
+    </div>
+    <input class="rb" type="radio" name="car3" id="c3-1" checked><input class="rb" type="radio" name="car3" id="c3-2">
+    <div class="frame">
+      <div class="track">
+        <div class="slide">
+          <label class="nav prev" for="c3-2" aria-label="Previous slide">&#8249;</label><label class="nav next" for="c3-2" aria-label="Next slide">&#8250;</label>
+          <img class="imgD" src="aplus_4-1_up_and_running_in_4_steps.jpg" alt="Up and running in 4 steps &#8212; plug into the wall, coins are pre-set, set time and coin amount, plug in the dryer" width="2000" height="820" loading="lazy"><img class="imgM" src="aplus_4-1_up_and_running_in_4_steps_mobile.jpg" alt="Up and running in 4 steps &#8212; plug into the wall, coins are pre-set, set time and coin amount, plug in the dryer" width="1200" height="900" loading="lazy">
+        </div>
+        <div class="slide">
+          <label class="nav prev" for="c3-1" aria-label="Previous slide">&#8249;</label><label class="nav next" for="c3-1" aria-label="Next slide">&#8250;</label>
+          <img class="imgD" src="aplus_4-2_the_box_keeps_count.jpg" alt="The box keeps count &#8212; press COUNTER on the timer board for the total since your last reset and the all-time total" width="2000" height="820" loading="lazy"><img class="imgM" src="aplus_4-2_the_box_keeps_count_mobile.jpg" alt="The box keeps count &#8212; press COUNTER on the timer board for the total since your last reset and the all-time total" width="1200" height="900" loading="lazy">
+        </div>
+      </div>
+    </div>
+    <p class="pg"><span class="n n1">01</span><span class="n n2">02</span> / 02</p>
+  </section>
+  <!-- What's in the box : one picture for all three plug versions -->
+  <section class="module full" aria-label="ST-003 what's in the box">
+    <div class="carH">
+      <h2>WHAT'S IN THE BOX</h2>
+      <div class="rule"></div>
+      <p>The ST-003 with its power cord and plug attached, two keys, two spare fuses and the manual as a digital copy. The cord matches the Model you pick &#8212; 3-prong or 4-prong.</p>
+      <p class="guideLink"><a href="https://sintron-hk.com/pages/sintron-st-002-st-003-payment-box-instruction" rel="noopener" target="_blank">Click to see the ST-002 / ST-003 Coin Operated Timer Box Instruction</a></p>
+    </div>
+    <img class="imgD" src="aplus_5_whats_in_the_box.jpg" alt="What&#x27;s in the box &#8212; ST-003 unit with power cord attached (3-prong or 4-prong), two keys, two spare fuses and the user manual as a download" width="2000" height="820" loading="lazy"><img class="imgM" src="aplus_5_whats_in_the_box_mobile.jpg" alt="What&#x27;s in the box &#8212; ST-003 unit with power cord attached (3-prong or 4-prong), two keys, two spare fuses and the user manual as a download" width="1200" height="900" loading="lazy">
+  </section>
+  <!-- Q&A -->
+  <section class="qa">
+    <h2>Q&amp;A</h2>
+    <div class="rule"></div>
+    <div class="item">
+      <p class="q">Which version do I need &#8212; 3-prong or 4-prong?</p>
+      <p class="a">Look at the plug on your dryer's power cord and count the prongs. Three prongs is NEMA 10-30P; four prongs is NEMA 14-30P, which comes in Standard or Reverse. Order the ST-003 version that matches the plug you have.</p>
+    </div>
+    <div class="item">
+      <p class="q">Do I need an electrician for the installation, or can I do it on my own?</p>
+      <p class="a">No rewiring is involved &#8212; the box goes between the wall outlet and the dryer, so most owners set it up themselves. Keep the box off the dryer, in a well-ventilated spot away from heat. <a href="https://sintron-hk.com/pages/sintron-st-002-st-003-payment-box-instruction" rel="noopener" target="_blank">Step-by-step instructions and video tutorials</a> are provided.</p>
+    </div>
+    <div class="item">
+      <p class="q">Does the ST-003 take mobile payment?</p>
+      <p class="a">The ST-003 takes coins only. For coins plus scan-to-pay mobile payment on a 30A dryer circuit, choose the <a href="https://sintron-hk.com/products/sintron-st005-coin-mobile-payment-box" rel="noopener" target="_blank">Sintron ST-005</a>.</p>
+    </div>
+    <div class="item">
+      <p class="q">Which coins does the ST-003 accept?</p>
+      <p class="a">Each unit is pre-set for either US or Canadian coins prior to shipping, depending on the destination. The <a href="https://sintron-hk.com/products/sintron-st-001-coin-acceptor" rel="noopener" target="_blank">Sintron ST-001</a> reads up to 8 coin types, tokens included, and you set what each one is worth.</p>
+    </div>
+    <div class="item">
+      <p class="q">Can I check how much the ST-003 has collected?</p>
+      <p class="a">Yes. Press COUNTER on the timer board inside the box. The first press shows the total since your last reset, and the second press shows the all-time total, which can't be reset.</p>
+    </div>
+  </section>
+  <!-- Comparison table : 13 rows -->
+  <section class="cmpWrap">
+    <h2>COMPARE THE SINTRON BOXES</h2>
+    <div class="rule"></div>
+    <div class="tblWrap">
+      <table class="cmp">
+        <thead>
+          <tr>
+            <th></th>
+            <th><a href="https://sintron-hk.com/products/sintron-coin-operated-timer-control-power-supply-box-to-control-110v-220v-electronic-device" rel="noopener" target="_blank">ST-002</a></th>
+            <th class="hit">ST-003</th>
+            <th><a href="https://sintron-hk.com/products/sintron-st-004-coin-operated-timer-box-to-control-110v-240v-16a-current-rating-electronic-device-washing-machine-gas-dryer-massage-chair-rv-park-etc" rel="noopener" target="_blank">ST-004</a></th>
+            <th><a href="https://sintron-hk.com/products/sintron-st005-coin-mobile-payment-box" rel="noopener" target="_blank">ST-005</a></th>
+            <th><a href="https://sintron-hk.com/products/sintron-st-004-f-110v-120v-coin-mobile-contactless-payment-operated-timer-control-power-box-credit-card-apple-pay-google-pay-paypal-venmo-cash-app-stripe-square-etc-not-limited" rel="noopener" target="_blank">ST-004-F</a></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Operating Voltage</td>
+            <td>110V~120V for US/Canada<br>220V~240V for UK/EU</td>
+            <td class="hit">220V~240V for US/Canada<br>(dryer circuit)</td>
+            <td>110V~120V for US/Canada<br>220V~240V for UK/EU</td>
+            <td>220V~240V for US/Canada<br>(dryer circuit)</td>
+            <td>110V~120V for US/Canada<br>220V~240V for UK/EU</td>
+          </tr>
+          <tr>
+            <td>Current Rating</td>
+            <td>Max 16 Amp</td>
+            <td class="hit">Max 30 Amp</td>
+            <td>Max 16 Amp</td>
+            <td>Max 30 Amp</td>
+            <td>Max 16 Amp</td>
+          </tr>
+          <tr>
+            <td>Plug Type</td>
+            <td>Household (US/UK/EU)</td>
+            <td class="hit">Dryer (NEMA <span style="white-space: nowrap">10-30/14-30</span>)</td>
+            <td>Household (US/UK/EU)</td>
+            <td>Dryer (NEMA <span style="white-space: nowrap">10-30/14-30</span>)</td>
+            <td>Household (US/UK/EU)</td>
+          </tr>
+          <tr>
+            <td>Door Opening</td>
+            <td>Side</td>
+            <td class="hit">Side</td>
+            <td>Side</td>
+            <td>Side</td>
+            <td>Front</td>
+          </tr>
+          <tr>
+            <td>Mobile Payment</td>
+            <td class="no">&#10008;</td>
+            <td class="hit no">&#10008;</td>
+            <td class="yes">&#10004;</td>
+            <td class="yes">&#10004;</td>
+            <td class="yes">&#10004;</td>
+          </tr>
+          <tr>
+            <td>Bluetooth App Pay (ScanPay)</td>
+            <td class="no">&#10008;</td>
+            <td class="hit no">&#10008;</td>
+            <td class="yes">&#10004;</td>
+            <td class="yes">&#10004;</td>
+            <td class="yes">&#10004;</td>
+          </tr>
+          <tr>
+            <td>Off Hours Scheduling</td>
+            <td class="no">&#10008;</td>
+            <td class="hit no">&#10008;</td>
+            <td class="yes">&#10004;</td>
+            <td class="yes">&#10004;</td>
+            <td class="yes">&#10004;</td>
+          </tr>
+          <tr>
+            <td>Coin Types Supported</td>
+            <td>Up to 8</td>
+            <td class="hit">Up to 8</td>
+            <td>Up to 8</td>
+            <td>Up to 8</td>
+            <td>Up to 8</td>
+          </tr>
+          <tr>
+            <td>Offline Coin Operation</td>
+            <td class="yes">&#10004;</td>
+            <td class="hit yes">&#10004;</td>
+            <td class="yes">&#10004;</td>
+            <td class="yes">&#10004;</td>
+            <td class="yes">&#10004;</td>
+          </tr>
+          <tr>
+            <td>Payment Gateway Support</td>
+            <td>None</td>
+            <td class="hit">None</td>
+            <td>PayPal, Stripe, Square &amp; more</td>
+            <td>PayPal, Stripe, Square &amp; more</td>
+            <td>PayPal, Stripe, Square &amp; more</td>
+          </tr>
+          <tr>
+            <td>Customizable LCD Text</td>
+            <td class="no">&#10008;</td>
+            <td class="hit no">&#10008;</td>
+            <td class="yes">&#10004;</td>
+            <td class="yes">&#10004;</td>
+            <td class="yes">&#10004;</td>
+          </tr>
+          <tr>
+            <td>OTA Firmware Update</td>
+            <td class="no">&#10008;</td>
+            <td class="hit no">&#10008;</td>
+            <td class="yes">&#10004;</td>
+            <td class="yes">&#10004;</td>
+            <td class="yes">&#10004;</td>
+          </tr>
+          <tr>
+            <td>Design Patent Application</td>
+            <td class="yes">&#10004;</td>
+            <td class="hit yes">&#10004;</td>
+            <td class="yes">&#10004;</td>
+            <td class="yes">&#10004;</td>
+            <td class="yes">&#10004;</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<footer class="foot">SINTRON &#183; ST-003</footer>
+</body>
+</html>
